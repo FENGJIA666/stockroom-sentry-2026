@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.720
+Three shows start together. Two crews need ten clamps from one shelf of eight.
+
+2
+00:00:05.720 --> 00:00:10.524
+The model reads each note correctly. Six clamps, four clamps and two lanterns.
+
+3
+00:00:10.524 --> 00:00:17.030
+Both checks read the same eight clamps. The agent wrongly clears both crews.
+
+4
+00:00:17.030 --> 00:00:21.830
+The second run reads the same notes. The three model calls agree with the first run.
+
+5
+00:00:21.830 --> 00:00:28.336
+One lookup for all ten clamps exposes the shortage. Gold still has its lanterns.
+
+6
+00:00:28.336 --> 00:00:34.156
+One fewer tool call and the correct decision. Both traces stayed in memory for this demo.
+

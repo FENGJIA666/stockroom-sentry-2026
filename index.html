@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Stockroom · Eight clamps, ten promised</title>
+<style>
+:root{--night:#111a21;--panel:#1a2832;--rule:#344752;--cream:#fff5db;--muted:#b8c9d0;--mint:#95e4c3;--red:#ffab91;--amber:#fbd68e;--blue:#8ec8ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 85% 44% at 78% 7%,#25354580,transparent),var(--night);color:var(--cream);font:17px/1.48 Avenir,"Segoe UI",system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:22px clamp(16px,4vw,46px) 36px}
+header,nav,.flex,.controls,.bars,.cell{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.flex,.cell{justify-content:space-between}
+header{padding-bottom:15px;border-bottom:1px solid var(--rule)}
+.logo{display:flex;align-items:center;gap:9px;font:700 20px/1.1 Georgia,serif;letter-spacing:-.02em}
+.logo svg{width:25px;color:var(--amber)}
+small,.eyebrow,footer,.num,.ticket,.axis{font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--muted)}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.gold{color:var(--amber)}.mint{color:var(--mint)}.rose{color:var(--red)}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(41px,6vw,76px)/1.02 Georgia,serif;letter-spacing:-.042em;max-width:740px}
+h2{font-size:20px;line-height:1.25;letter-spacing:-.02em}h3{font-size:17px}
+p{color:var(--muted)}.intro{margin:28px 0 20px;display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:12px}
+.intro p{margin-top:16px;max-width:590px}
+.poster{display:block;width:100%;height:auto;max-width:365px;margin:auto}
+nav{gap:8px;border-top:1px solid var(--rule);padding:20px 0 16px}
+button{font:inherit;font-weight:600;font-size:16px;min-height:45px;background:#213340;color:var(--cream);border:1px solid #526574;padding:11px 18px;border-radius:10px;cursor:pointer}
+button:hover{border-color:var(--cream)}button[aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--night)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+nav .eyebrow{margin-left:auto}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:linear-gradient(120deg,#1d2e39,var(--panel));border-radius:15px;border:1px solid var(--rule);padding:clamp(16px,2vw,24px);min-width:0}
+.result{border-top:1px solid var(--rule);padding-top:17px;margin-top:14px}
+.result h3{font:normal 27px/1.2 Georgia,serif;margin:3px 0 9px}
+.result p,.model-comment,.demo-explain{font-size:15px}
+.call{border-top:1px solid var(--rule);padding:12px 0}
+.call:first-child{border-top:0}
+.call .num{font-size:14px;color:var(--cream)}
+.marks{display:flex;align-items:center;gap:4px;margin-top:7px;height:17px}
+.marks i{border-radius:3px;background:#475b6a;display:inline-block;width:23px;height:100%}
+.marks .used{background:var(--mint)}
+.marks .short{background:#693c32;border:1px dashed var(--red)}
+#tools{margin-top:7px}
+.row{display:grid;grid-template-columns:44px minmax(32px,1fr) 73px;gap:11px;align-items:center;margin:14px 0}
+.row b{font-size:15px}.row .num{text-align:right}.track{height:10px;border-radius:2px;background:#334957}
+.track i{display:block;border-radius:2px;background:var(--amber);height:100%}
+.stats{display:flex;gap:22px;flex-wrap:wrap;border-top:1px solid var(--rule);padding:15px 0 13px}
+.stats b{font:normal 30px/1.2 Georgia,serif}.stats small{display:block}
+.model-comment{line-height:1.5}details{margin-top:16px;border-radius:12px;background:#18252e;border:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;padding:16px 20px}
+details[open] summary{border-bottom:1px solid var(--rule)}
+.inner{padding:18px 20px}.trace{display:grid;grid-template-columns:1.15fr 1.65fr .6fr;align-items:center;padding:11px 0;gap:10px;font-size:15px;border-bottom:1px solid var(--rule)}
+.trace:last-child{border:0}.trace .num{color:var(--cream);text-align:right}
+.trace p{font-size:14px}.trace strong{font-weight:600}.trace strong:before{content:"↳ ";color:var(--mint)}
+.experiment{margin:16px 0;background:#252f32;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.experiment h2{margin:5px 0 10px}.controls{gap:16px;margin:13px 0 4px}
+input{accent-color:var(--mint);flex:1;min-width:70px;height:31px;cursor:pointer;margin:0}
+output{font:normal 28px/1 Georgia,serif;min-width:27px}
+footer{padding:18px 0;border-top:1px solid var(--rule);font-size:12px;line-height:1.65}
+@media(max-width:780px){.comparison,.experiment{grid-template-columns:1fr}.intro{grid-template-columns:1fr}.poster{max-width:286px}.intro p{font-size:16px}.intro{gap:15px;margin:23px 0 8px}nav .eyebrow{margin:7px 0 0;width:100%}.trace{grid-template-columns:1fr auto;gap:4px}.trace p{grid-column:1/-1;grid-row:2}.inner{padding:12px}.controls{margin:1px 0 10px}.experiment{gap:12px}}
+@media(max-width:520px){body{font-size:16px}nav{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:16px 0}nav .eyebrow{grid-column:1/-1}nav button{font-size:14px;padding:10px 6px}header .eyebrow{font-size:10px;letter-spacing:.01em}header{gap:5px}.num,small,.eyebrow{font-size:12px}.intro .poster{max-width:244px}.stats{gap:15px}.stats b{font-size:26px}.row{grid-template-columns:38px minmax(25px,1fr) 65px}.flex{gap:6px}.result h3{font-size:25px}}
+
+a{color:var(--mint);text-underline-offset:4px}a:hover{color:var(--cream)}a:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.shortcuts,.downloads{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin:14px 0 0}
+.shortcuts a{font-size:15px;font-weight:600}.shortcuts a:first-child{color:var(--amber)}
+#recording{scroll-margin:20px;margin:16px 0 24px}
+video{display:block;width:100%;aspect-ratio:16/9;height:auto;max-height:78vh;background:#101922;border:1px solid var(--rule);border-radius:9px;margin:17px 0 12px}
+.downloads{padding:4px 0 0}.downloads a{font-size:15px}
+.downloads a:first-child{padding:10px 13px;text-decoration:none;color:var(--night);background:var(--mint);border-radius:8px;font-weight:600}
+#recording #spoken{margin:10px 0 14px;padding:4px 0 4px 13px;border-left:3px solid var(--mint);color:var(--cream);font-size:17px}
+#recording p{font-size:15px;line-height:1.55}.movie-info{color:var(--amber)}
+@media(max-width:480px){.shortcuts,.downloads{gap:9px 16px}.shortcuts a{font-size:14px}#recording{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span class="logo"><svg aria-hidden="true" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M25 8V4H11q-6 0-6 7v10q0 6 6 6h14M17 8h11M17 16h11M22 16v17m-6 0h12"/></svg>Stockroom</span>
+<span class="eyebrow gold">Puppet theatre · Trace replay</span>
+</header>
+<div class="intro">
+<div><h1>Eight clamps.<br>Ten promised.</h1>
+<p>Blue needs six clamps. Red needs four. Gold needs two lanterns. All three puppet shows start together. Every individual check passes. Can the crews actually go on?</p>
+<div class="shortcuts"><a href="#recording">Watch the 34s run ↓</a><a href="stockroom-replay.zip" download>Download the code</a></div></div>
+<svg class="poster" role="img" aria-label="Three fictional crew tickets for six clamps, four more clamps, and two lanterns" viewBox="0 0 364 202">
+<defs><g id="tag"><path d="M3 20L22 3H320Q327 3 327 10V47Q327 54 320 54H22L3 37Z" fill="currentColor"/><circle cx="27" cy="28" r="6" fill="#12212b"/><path d="M109 6V51M272 6V51" stroke="#0e2738" stroke-width="1.3" stroke-dasharray="3,3" opacity=".45"/></g></defs>
+<g fill="#13212b" font-family="Verdana, sans-serif" font-size="17" font-weight="600">
+<g transform="translate(8 15) rotate(-3 160 26)"><use href="#tag" color="#9bceef"/><text x="46" y="35">Blue</text><text x="126" y="35">Clamps</text><text x="286" y="36" font-size="21">06</text></g>
+<g transform="translate(29 74) rotate(3 160 26)"><use href="#tag" color="#ffb293"/><text x="46" y="35">Red</text><text x="126" y="35">Clamps</text><text x="286" y="36" font-size="21">04</text></g>
+<g transform="translate(11 133) rotate(-2 160 26)"><use href="#tag" color="#f5d88a"/><text x="46" y="35">Gold</text><text x="126" y="35">Lanterns</text><text x="286" y="36" font-size="21">02</text></g>
+</g></svg>
+</div>
+<nav aria-label="Recorded run"><button type="button" id="before" aria-pressed="true">1 · Check each</button><button type="button" id="after" aria-pressed="false">2 · Group by prop</button><span class="eyebrow" id="match"></span></nav>
+<div class="comparison" aria-live="polite">
+<section class="panel">
+<div class="flex"><h2 id="toolCount">Stock checks</h2><span class="eyebrow mint">check_stock</span></div>
+<div id="tools"></div>
+<div class="result"><h3 id="result"></h3><p id="why"></p></div>
+</section>
+<section class="panel">
+<div class="flex"><h2>Model calls</h2><small>SmolLM2 · 360M</small></div>
+<div id="model"></div>
+<div class="stats"><div><b id="latency"></b><small>Agent time</small></div><div><b id="tokIn"></b><small>Tokens in</small></div><div><b id="tokOut"></b><small>Tokens out</small></div></div>
+<p class="model-comment">Each bar uses the same one-second scale. The first run includes model startup. These two timings cannot establish a speed gain. Local inference had no provider fee. Power use was unmeasured.</p>
+</section>
+</div>
+<details>
+<summary>Inspect the captured spans</summary>
+<div class="inner"><p class="demo-explain">One agent run contains three model calls, then one tool call per lookup. Durations are inclusive. The final column switches to microseconds for the inventory function.</p>
+<div id="trace"></div><p class="demo-explain" id="audit"></p>
+<p class="demo-explain" style="margin-top:12px"><b class="gold">How to read this replay.</b> The Sentry Python SDK captured these two runs locally. The Sentry Traces view then showed seven spans over 1.25 s and six over 435.13 ms. Together they account for two agent runs, six model calls and five inventory checks. We added <code>prop.total_short</code> after identifying the bug. This field makes the fault easy to reproduce. The earlier evidence was two lookups that both read the same eight clamps.</p><p class="demo-explain" style="margin-top:12px"><b class="gold">A second false clearance.</b> An earlier transfer returned HTTP 200 twice, but Sentry flagged all 13 spans as invalid. We found that our filter had stripped the trace header. For the fresh runs shown here, we filtered the fields before the SDK built its envelopes, preserving the native trace context and timestamps.</p></div>
+</details>
+<section class="panel experiment">
+<div><span class="eyebrow gold">Try a different shelf · Simulation</span><h2>When does the bug disappear?</h2><p class="demo-explain">Keep the same two orders and change the clamp supply. This calculation runs here, separately from the recorded traces.</p></div>
+<div><div class="controls"><label for="supply">Clamps</label><input id="supply" type="range" min="0" max="12" step="1" value="8"><output id="supplyValue" for="supply">8</output></div>
+<p class="demo-explain" id="experiment" aria-live="polite"></p></div>
+</section>
+<details style="margin-bottom:16px">
+<summary>What if one order arrives in two pieces?</summary>
+<div class="inner"><p class="demo-explain">These three extra model experiments ran locally, separately from the two traced runs. Each row below contains four model answers. Blue’s two tickets carry distinct line IDs, so neither gets discarded as a retry.</p>
+<div id="experiments"></div>
+<p class="demo-explain">In this stockroom, C型夹 is the catalogue label for the only type of clamp on the shelf. The model returned that label after a dictionary prompt. The inventory code also passed all 24 orderings of the four ticket IDs.</p>
+<p class="demo-explain" style="margin-top:12px"><b class="gold">Two failed prompts.</b> Red asked for four clamps. The first translated catalogue prompt returned four lanterns (灯笼). The second, which included a worked example, returned three screens. The validator stopped both attempts. These observations came from earlier local console runs. The ZIP documents the exact prompts.</p>
+</div></details>
+<section class="panel" id="recording" aria-labelledby="video-title">
+<div class="flex"><h2 id="video-title">Run it from the ZIP</h2><span class="eyebrow gold">34 seconds · English captions</span></div>
+<video controls playsinline preload="metadata" poster="stockroom-poster.jpg" src="stockroom-demo.mp4" aria-label="Two live command-line runs of the Stockroom checker" aria-describedby="video-note">Open the MP4 link below.</video>
+<p id="spoken" lang="en">Three shows start together. Two crews need ten clamps from one shelf of eight.</p>
+<p id="video-note"><span class="movie-info">A fresh CPU run.</span> The unpacked code makes six new model calls across two trials. Both trials use 194 input tokens and 85 output tokens each, just as in the replay. The timings come from a separate run.</p>
+<div class="downloads"><a href="stockroom-replay.zip" download>Download the reproduction ZIP</a><a href="stockroom-demo.mp4">Open MP4</a><a href="stockroom-en.vtt" download>English captions</a></div>
+</section>
+<footer>Fictional crews and inventory · Real Ollama calls captured with Sentry Python SDK 3.1.0. These controls replay two local SDK traces. The separate recording uses the same checker on a fresh run. This page sends no telemetry and reserves no stock.</footer>
+<noscript>Enable JavaScript to inspect the two recorded traces and adjust the shelf.</noscript>
+</main>
+<script>
+const runs=[{"agent":1250.705,"model":[{"ms":864.692,"prop":"clamp","qty":6,"in":65,"out":28},{"ms":212.128,"prop":"clamp","qty":4,"in":65,"out":28},{"ms":172.932,"prop":"lantern","qty":2,"in":64,"out":29}],"stock":[{"ms":0.041,"prop":"clamp","qty":6,"onHand":8,"short":0,"lines":[6,4],"total":10,"totalShort":2},{"ms":0.014,"prop":"clamp","qty":4,"onHand":8,"short":0,"lines":[6,4],"total":10,"totalShort":2},{"ms":0.011,"prop":"lantern","qty":2,"onHand":3,"short":0,"lines":[2],"total":2,"totalShort":0}],"matches":false},{"agent":435.132,"model":[{"ms":144.105,"prop":"clamp","qty":6,"in":65,"out":28},{"ms":140.344,"prop":"clamp","qty":4,"in":65,"out":28},{"ms":150.239,"prop":"lantern","qty":2,"in":64,"out":29}],"stock":[{"ms":0.026,"prop":"clamp","qty":10,"onHand":8,"short":2,"lines":[6,4],"total":10,"totalShort":2},{"ms":0.012,"prop":"lantern","qty":2,"onHand":3,"short":0,"lines":[2],"total":2,"totalShort":0}],"matches":true}];
+const experiments=[[["clamp", 3], ["clamp", 3], ["clamp", 4], ["lantern", 2]], [["lantern", 2], ["clamp", 3], ["clamp", 4], ["clamp", 3]], [["lantern", 2], ["C型夹", 3], ["C型夹", 4], ["C型夹", 3]]];
+const byId=id=>document.getElementById(id);
+const names=["Blue","Red","Gold"];
+const itemLabel=item=>item==="clamp"?"Clamps":"Lanterns";
+const micros=n=>Math.round(n*1000)+" μs";
+function traceRow(name,desc,time,root=false){
+ return '<div class="trace">'+(root?'<b>'+name+'</b>':'<strong>'+name+'</strong>')+'<p>'+desc+'</p><span class="num">'+time+'</span></div>';
+}
+function display(index){
+ const r=runs[index];
+ byId("before").setAttribute("aria-pressed",String(index===0));
+ byId("after").setAttribute("aria-pressed",String(index===1));
+ byId("match").textContent=r.matches?"Decision matches the shelf":"Decision conflicts with the shelf";
+ byId("toolCount").textContent=r.stock.length+" stock checks";
+ byId("tools").innerHTML=r.stock.map((t,i)=>{
+  const crew=index===0?names[i]:(i===0?"Blue + Red":"Gold");
+  const marks=Array.from({length:Math.max(t.qty,t.onHand)},(_,n)=>'<i class="'+(n>=t.onHand?'short':n<t.qty?'used':'')+'"></i>').join("");
+  return '<div class="call"><div class="flex"><strong>'+crew+' · '+itemLabel(t.prop)+'</strong><span class="num">'+t.qty+' of '+t.onHand+'</span></div><div class="marks" aria-hidden="true">'+marks+'</div></div>';
+ }).join("");
+ byId("result").textContent=r.matches?"Hold. Two clamps short.":"The agent gives a false all-clear.";
+ byId("result").className=r.matches?"mint":"rose";
+ byId("why").textContent=r.matches?"One lookup sees all ten clamps requested. The two dashed slots show the deficit. Gold still gets both lanterns.":"The same eight clamps appear twice. Each crew fits alone, so the agent promises the last two clamps to two crews at once.";
+ byId("model").innerHTML=r.model.map((m,i)=>'<div class="row"><b>'+names[i]+'</b><div class="track"><i style="width:'+Math.min(100,m.ms/10)+'%"></i></div><span class="num">'+m.ms.toFixed(1)+' ms</span></div>').join("");
+ byId("latency").textContent=Math.round(r.agent)+" ms";
+ byId("tokIn").textContent=r.model.reduce((sum,t)=>sum+t.in,0);
+ byId("tokOut").textContent=r.model.reduce((sum,t)=>sum+t.out,0);
+ const grouped=r.stock.find(t=>t.prop==="clamp");
+ byId("audit").textContent="Diagnostic fields on each clamp lookup record the same total. "+grouped.lines.join(" + ")+" = "+grouped.total+" requested, "+grouped.onHand+" available, "+grouped.totalShort+" short. "+(r.matches?"The grouped lookup uses this total.":"The original decision checks only the current line.");
+ byId("trace").innerHTML=traceRow("Stockroom",r.matches?"Correct hold":"Incorrect clearance",r.agent.toFixed(2)+" ms",true)+
+ r.model.map((m,i)=>traceRow("chat · "+names[i],m.qty+" "+m.prop+"s · "+m.in+" in / "+m.out+" out",m.ms.toFixed(2)+" ms")).join("")+
+ r.stock.map(t=>traceRow("check_stock",t.prop+" · "+t.qty+" of "+t.onHand+" · "+t.short+" short",micros(t.ms))).join("");
+}
+function testShelf(){
+ const n=Number(byId("supply").value);
+ const gap=Math.max(10-n,0);
+ const wrong=n>=6 && n<10;
+ byId("supplyValue").textContent=String(n);
+ byId("experiment").textContent=(n>=6?"Separate checks say ready. ":"Separate checks report a shortage. ")+(gap?"Together the crews still need "+gap+" more "+(gap===1?"clamp.":"clamps."):"All ten fit.")+(wrong?" This is a false clearance.":"");
+}
+byId("before").onclick=()=>display(0);
+byId("after").onclick=()=>display(1);
+byId("supply").oninput=testShelf;
+byId("experiments").innerHTML=experiments.map((run,i)=>traceRow(["Split","Reordered","Alias"][i],run.map(([label,qty])=>qty+" "+label).join(" · "),"2 short",true)).join("");
+display(0);
+testShelf();
+
+const clip=document.querySelector('#recording video');
+const cues=[[0.0, "Three shows start together. Two crews need ten clamps from one shelf of eight."], [5.7202, "The model reads each note correctly. Six clamps, four clamps and two lanterns."], [10.5245, "Both checks read the same eight clamps. The agent wrongly clears both crews."], [17.0295, "The second run reads the same notes. The three model calls agree with the first run."], [21.8305, "One lookup for all ten clamps exposes the shortage. Gold still has its lanterns."], [28.3365, "One fewer tool call and the correct decision. Both traces stayed in memory for this demo."]];
+function showCue(){
+  const cue=cues.filter(([start])=>start<=clip.currentTime).pop();
+  if(cue) document.querySelector('#spoken').textContent=cue[1];
+}
+clip.addEventListener("seeked",showCue);
+clip.addEventListener("timeupdate",showCue);
+</script>
+</body>
+</html>
